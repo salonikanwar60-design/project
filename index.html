@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delivery Exception Management Dashboard | GreyAtom Logistics</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-mark">GA</div>
+      <div class="brand-text">
+        <h1>Delivery Exception Management</h1>
+        <p>GreyAtom Logistics &mdash; Internal Operations Tools</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+      <span class="theme-icon">🌙</span>
+    </button>
+    <div class="header-stats">
+      <div class="stat-pill">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-pill stat-open">
+        <span class="stat-value" id="stat-open">0</span>
+        <span class="stat-label">Open</span>
+      </div>
+      <div class="stat-pill stat-resolved">
+        <span class="stat-value" id="stat-resolved">0</span>
+        <span class="stat-label">Resolved</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Report Form -->
+    <section class="panel form-panel">
+      <div class="panel-header">
+        <h2>Report a Delivery Exception</h2>
+        <p class="panel-subtitle">Log a new issue as soon as it's identified so operations can act on it.</p>
+      </div>
+
+      <form id="exception-form" novalidate>
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="delivery-id">Delivery ID <span class="required">*</span></label>
+            <input type="text" id="delivery-id" name="delivery-id" placeholder="e.g. DL-10234" />
+            <span class="field-error" id="error-delivery-id">Delivery ID is required.</span>
+          </div>
+
+          <div class="field">
+            <label for="customer-name">Customer Name <span class="required">*</span></label>
+            <input type="text" id="customer-name" name="customer-name" placeholder="e.g. Ramesh Verma" />
+            <span class="field-error" id="error-customer-name">Customer name is required.</span>
+          </div>
+
+          <div class="field">
+            <label for="issue-type">Issue Type <span class="required">*</span></label>
+            <select id="issue-type" name="issue-type">
+              <option value="" selected disabled>Select an issue type</option>
+              <option value="Address Not Found">Address Not Found</option>
+              <option value="Customer Not Available">Customer Not Available</option>
+              <option value="Payment Issue">Payment Issue</option>
+              <option value="Package Damaged">Package Damaged</option>
+            </select>
+            <span class="field-error" id="error-issue-type">Please select an issue type.</span>
+          </div>
+
+          <div class="field">
+            <label>Priority <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="priority" value="Low" />
+                <span>Low</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="priority" value="Medium" />
+                <span>Medium</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="priority" value="High" />
+                <span>High</span>
+              </label>
+            </div>
+            <span class="field-error" id="error-priority">Please select a priority.</span>
+          </div>
+
+          <div class="field field-wide">
+            <label for="notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Any additional context for the operations team..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="reset" class="btn btn-secondary">Clear Form</button>
+          <button type="submit" class="btn btn-primary">Log Exception</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Dashboard / Table -->
+    <section class="panel table-panel">
+      <div class="panel-header table-panel-header">
+        <div>
+          <h2>Reported Exceptions</h2>
+          <p class="panel-subtitle">Filter, resolve, or remove logged issues.</p>
+        </div>
+
+        <div class="filters">
+          <div class="filter-field">
+            <label for="filter-type">Issue Type</label>
+            <select id="filter-type">
+              <option value="all">All Types</option>
+              <option value="Address Not Found">Address Not Found</option>
+              <option value="Customer Not Available">Customer Not Available</option>
+              <option value="Payment Issue">Payment Issue</option>
+              <option value="Package Damaged">Package Damaged</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="all">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="exceptions-table">
+          <thead>
+            <tr>
+              <th>Delivery ID</th>
+              <th>Customer Name</th>
+              <th>Issue Type</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="exceptions-tbody">
+            <!-- Rows injected via JS -->
+          </tbody>
+        </table>
+
+        <div class="empty-state" id="empty-state">
+          <p><strong>No exceptions logged yet.</strong></p>
+          <p>Use the form above to report the first delivery issue.</p>
+        </div>
+
+        <div class="empty-state" id="no-results-state" style="display:none;">
+          <p><strong>No exceptions match the current filters.</strong></p>
+          <p>Try adjusting the Issue Type or Status filter above.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>GreyAtom Logistics &mdash; Operations Tools Team &middot; Internal Use Only &middot; v1.0</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
